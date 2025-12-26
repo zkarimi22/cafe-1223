@@ -1,0 +1,197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    overflow: hidden; /* No scrolling */
+    height: 100vh;
+    width: 100vw;
+}
+
+/* YouTube Video Background */
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: brightness(0.8) contrast(1.1); /* Enhance video vibes */
+}
+
+/* Ensure video covers full screen */
+@media (min-aspect-ratio: 16/9) {
+    .video-container iframe {
+        height: 56.25vw;
+    }
+}
+
+@media (max-aspect-ratio: 16/9) {
+    .video-container iframe {
+        width: 177.78vh;
+    }
+}
+
+/* Menu Overlay */
+.menu-overlay {
+    position: fixed;
+    top: 245px;
+    left: 0;
+    width: 100%;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2); /* Slight full screen tint for readability */
+}
+
+.menu-container {
+    background: rgba(0, 0, 0, 0.45); /* Increased transparency for vibes */
+    backdrop-filter: blur(8px); /* Softer blur */
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px; /* Increased border radius */
+    padding: 6vh 8vw; /* Increased padding for simpler layout */
+    max-width: 900px;
+    width: auto;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    color: #F5E6D3;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center container content (logo, footer) */
+}
+
+/* Logo */
+.logo-container {
+    margin-bottom: 3vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.menu-logo {
+    max-width: 350px; /* Slightly larger since no complex grid */
+    height: auto;
+    border-radius: 5px; /* Slight border radius */
+    display: block;
+    mix-blend-mode: screen; 
+}
+
+.menu-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    text-align: center;
+    font-size: 2.5vh;
+    color: #E6CFA5; 
+    margin-bottom: 6vh;
+    letter-spacing: 3px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* List Layout (Simplified) */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4vh; /* Increased gap for cleaner look */
+    width: 100%;
+    align-items: flex-start; /* Left align items */
+    padding-left: 20px; /* Indent slightly */
+}
+
+.menu-item {
+    text-align: left; /* Left align text */
+    transition: all 0.3s ease;
+    padding: 5px 20px 5px 10px;
+    width: 100%;
+    border-left: 1px solid transparent; /* Prepare for hover effect */
+}
+
+.menu-item:hover {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.05), transparent);
+    border-left-color: #E6CFA5; /* Gold border on hover */
+    padding-left: 20px; /* Shift right on hover */
+}
+
+.item-name {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300; 
+    font-size: 2.5vh; /* Larger font size */
+    letter-spacing: 5px; /* More tracking */
+    text-transform: uppercase;
+    color: #FFF;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+.menu-footer {
+    margin-top: 8vh;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #E6CFA5;
+    width: 100%;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5vh;
+}
+
+.ornament {
+    font-size: 2.5vh;
+    opacity: 0.6;
+    letter-spacing: 10px;
+}
+
+.hours {
+    font-size: 1.8vh;
+    font-style: italic;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .menu-container {
+        padding: 30px;
+        width: 90%;
+        border-radius: 15px;
+    }
+    
+    .menu-logo {
+        max-width: 250px;
+    }
+    
+    .item-name {
+        font-size: 2.2vh;
+        letter-spacing: 3px;
+    }
+    
+    .menu-list {
+        gap: 3vh;
+        align-items: center; /* Center on mobile usually looks better, but user asked for left. Keeping left for consistency unless specified. */
+        padding-left: 0;
+    }
+
+    .menu-item {
+        text-align: center; /* Force center on very small screens? or keep left? Let's keep left as requested but maybe center if it wraps. */
+        text-align: left;
+    }
+}
